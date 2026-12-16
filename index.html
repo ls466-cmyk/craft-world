@@ -1,414 +1,734 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عالم الكرافت - خدمات وعوالم ماين كرافت</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Tahoma, Arial, sans-serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالم الكرافت | حزم مودات، عوالم جاهزة، وإعدادات ماين كرافت</title>
+  <style>
+    :root {
+      --bg: #0f1412;
+      --card: #161e1b;
+      --card-hover: #1c2622;
+      --border: #25332d;
+      --text: #eef5f1;
+      --muted: #9eb0a6;
+      --accent: #4ade80;
+      --accent-dark: #22c55e;
+      --accent-text: #07170d;
+    }
 
-        body {
-            background-color: #0f1412;
-            color: #f0f5f2;
-            line-height: 1.7;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
 
-        header {
-            background-color: #161f1b;
-            border-bottom: 1px solid #26362f;
-            padding: 16px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
 
-        .logo {
-            font-size: 22px;
-            font-weight: bold;
-            color: #4ade80;
-        }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-        nav a {
-            color: #d1fae5;
-            text-decoration: none;
-            margin-right: 18px;
-            font-size: 15px;
-        }
+    .container {
+      width: 92%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
 
-        nav a:hover {
-            color: #4ade80;
-        }
+    /* الهيدر */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 20, 18, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
 
-        .hero {
-            text-align: center;
-            padding: 56px 20px;
-            max-width: 780px;
-            margin: 0 auto;
-        }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
-        .badge {
-            display: inline-block;
-            background-color: #182921;
-            color: #4ade80;
-            border: 1px solid #2b473a;
-            padding: 5px 14px;
-            border-radius: 999px;
-            font-size: 13px;
-            margin-bottom: 16px;
-        }
+    .logo {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .hero h1 {
-            font-size: 35px;
-            margin-bottom: 14px;
-            color: #ffffff;
-        }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
 
-        .hero p {
-            color: #b7c9c0;
-            font-size: 17px;
-            margin-bottom: 26px;
-        }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
 
-        .btn {
-            display: inline-block;
-            background-color: #22c55e;
-            color: #08130c;
-            padding: 11px 22px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 15px;
-            border: none;
-            cursor: pointer;
-        }
+    /* الواجهة الرئيسية */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
 
-        .btn:hover {
-            background-color: #4ade80;
-        }
+    .badge {
+      display: inline-block;
+      background: rgba(74, 222, 128, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
 
-        .btn-outline {
-            background-color: transparent;
-            color: #4ade80;
-            border: 1px solid #22c55e;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-            margin-right: 8px;
-        }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
 
-        .btn-outline:hover {
-            background-color: #182921;
-        }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
 
-        .section {
-            max-width: 1000px;
-            margin: 24px auto 52px;
-            padding: 0 20px;
-        }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-        .section h2 {
-            font-size: 25px;
-            margin-bottom: 22px;
-            color: #4ade80;
-            border-right: 4px solid #22c55e;
-            padding-right: 12px;
-        }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 0.98rem;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s ease;
+    }
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
 
-        .card {
-            background-color: #161f1b;
-            border: 1px solid #26362f;
-            border-radius: 12px;
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
 
-        .card h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            color: #ffffff;
-        }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
 
-        .card p {
-            color: #b7c9c0;
-            font-size: 15px;
-            margin-bottom: 16px;
-        }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
-        .gallery-card {
-            background-color: #161f1b;
-            border: 1px solid #26362f;
-            border-radius: 12px;
-            overflow: hidden;
-        }
+    /* الأقسام */
+    section {
+      padding: 46px 0;
+    }
 
-        .gallery-card img {
-            width: 100%;
-            height: 190px;
-            object-fit: cover;
-            display: block;
-            background-color: #1c2923;
-        }
+    .section-title {
+      text-align: center;
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
 
-        .gallery-caption {
-            padding: 14px 16px;
-        }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 30px;
+      font-size: 0.96rem;
+    }
 
-        .gallery-caption h3 {
-            font-size: 17px;
-            color: #ffffff;
-            margin-bottom: 4px;
-        }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
 
-        .gallery-caption p {
-            font-size: 14px;
-            color: #b7c9c0;
-            margin: 0;
-        }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: 0.2s ease;
+    }
 
-        .price {
-            color: #4ade80;
-            font-weight: bold;
-            font-size: 17px;
-            margin-bottom: 14px;
-        }
+    .card:hover {
+      background: var(--card-hover);
+      border-color: rgba(74, 222, 128, 0.45);
+    }
 
-        .order-box {
-            background-color: #161f1b;
-            border: 1px solid #26362f;
-            border-radius: 12px;
-            padding: 22px;
-        }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
 
-        .form-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-            margin-bottom: 16px;
-        }
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
 
-        label {
-            display: block;
-            margin-bottom: 6px;
-            color: #d1fae5;
-            font-size: 14px;
-        }
+    /* اللقطات مع بديل ذكي عند عدم وجود الصورة */
+    .gallery-img-wrap {
+      width: 100%;
+      height: 170px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #1a2722, #101714);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
 
-        select, input {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 8px;
-            border: 1px solid #2b473a;
-            background-color: #0f1412;
-            color: #ffffff;
-            font-size: 14px;
-        }
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-        .preview-text {
-            background-color: #0f1412;
-            border: 1px dashed #2b473a;
-            border-radius: 8px;
-            padding: 12px 14px;
-            color: #d1fae5;
-            font-size: 14px;
-            margin-bottom: 16px;
-        }
+    .img-fallback {
+      text-align: center;
+      padding: 14px;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
 
-        .status-msg {
-            margin-top: 10px;
-            color: #4ade80;
-            font-size: 14px;
-            min-height: 20px;
-        }
+    /* بطاقات الخدمات */
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
 
-        footer {
-            text-align: center;
-            padding: 24px;
-            background-color: #161f1b;
-            border-top: 1px solid #26362f;
-            color: #93a89e;
-            font-size: 14px;
-        }
-    </style>
+    .service-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(74, 222, 128, 0.1);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .service-list {
+      list-style: none;
+      margin: 14px 0 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .service-list li {
+      margin-bottom: 6px;
+    }
+
+    .service-list li::before {
+      content: "✔ ";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    /* خطوات العمل */
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(74, 222, 128, 0.15);
+      color: var(--accent);
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    /* صندوق الدفع والتسليم */
+    .payment-box {
+      background: var(--card);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .payment-item {
+      background: #0d1210;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .payment-item strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .payment-item span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* نموذج الطلب */
+    .order-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d1210;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .preview-box {
+      background: #0b0f0e;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 16px 0;
+      font-size: 0.9rem;
+      color: #cde3d6;
+      white-space: pre-line;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .order-actions .btn {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    /* الأسئلة الشائعة */
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 10px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 30px;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">عالم الكرافت</div>
-        <nav>
-            <a href="#why-us">المميزات</a>
-            <a href="#gallery">اللقطات</a>
-            <a href="#services">الخدمات</a>
-            <a href="#order">تجهيز الطلب</a>
-        </nav>
-    </header>
+  <!-- الهيدر -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">🟩 عالم الكرافت</a>
+      <nav class="nav-links">
+        <a href="#features">المميزات</a>
+        <a href="#gallery">اللقطات</a>
+        <a href="#services">الخدمات</a>
+        <a href="#payment">الدفع والتسليم</a>
+        <a href="#order">تجهيز الطلب</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="hero">
-        <div class="badge">جاهز للعب بدون تعقيد</div>
-        <h1>حزم مودات، عوالم جاهزة، وإعدادات ماين كرافت</h1>
-        <p>نوفر لك حزم مودات مضبوطة للأداء العالي وخرائط وعوالم جاهزة للعب مباشرة، مع تسليم سريع وشرح واضح للتركيب.</p>
-        <a href="#services" class="btn">تصفح الخدمات</a>
-    </section>
+  <!-- الواجهة الرئيسية -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">جاهز للعب بدون تعقيد • تسليم سريع</span>
+      <h1>حزم مودات، عوالم جاهزة، وإعدادات ماين كرافت</h1>
+      <p>
+        نوفر لك حزم مودات مضبوطة للأداء العالي وخرائط وعوالم جاهزة للعب مباشرة على الجافا، مع تسليم سريع وشرح واضح للتركيب خطوة بخطوة.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-primary">تصفح الخدمات والأسعار</a>
+        <a href="#order" class="btn btn-outline">اطلب خدمة مخصصة</a>
+      </div>
+    </div>
+  </section>
 
-    <section id="why-us" class="section">
-        <h2>ليش تختار عالم الكرافت؟</h2>
-        <div class="cards">
-            <div class="card">
-                <h3>أداء مستقر وبدون كراش</h3>
-                <p>نختار المودات والإعدادات بعناية حتى تشتغل بسلاسة وتناسب الأجهزة المتوسطة والضعيفة.</p>
-            </div>
-            <div class="card">
-                <h3>توفير للوقت والجهد</h3>
-                <p>تستلم الملف أو السيرفر مرتب وجاهز بدل ما تضيع ساعات بتجربة المودات وحل المشاكل.</p>
-            </div>
-            <div class="card">
-                <h3>تخصيص حسب طلبك</h3>
-                <p>نحدد التفاصيل والسعر حسب النسخة (Fabric أو Forge) والشي اللي تحتاجه بالضبط.</p>
-            </div>
+  <!-- المميزات -->
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">ليش تختار عالم الكرافت؟</h2>
+      <p class="section-sub">نركز على الاستقرار والأداء العالي حتى تستمتع باللعب بدون مشاكل</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>⚡ أداء مستقر وبدون كراش</h3>
+          <p>نختار المودات والإعدادات بعناية ونفحص التوافق حتى تشتغل بسلاسة وتناسب الأجهزة المتوسطة والضعيفة.</p>
         </div>
-    </section>
-
-    <section id="gallery" class="section">
-        <h2>لقطات من العوالم والمودات</h2>
-        <div class="cards">
-            <div class="gallery-card">
-                <img src="images/world1.jpg" alt="لقطة من عالم ماين كرافت جاهز">
-                <div class="gallery-caption">
-                    <h3>عالم جاهز وبداية مرتبة</h3>
-                    <p>لقطة من عالم مجهز للبناء والاستكشاف مباشرة.</p>
-                </div>
-            </div>
-
-            <div class="gallery-card">
-                <img src="images/mods2.jpg" alt="لقطة من حزمة مودات وأنظمة">
-                <div class="gallery-caption">
-                    <h3>حزمة مودات وتقنيات</h3>
-                    <p>تجهيز مودات متوافقة مع فحص الاستقرار والأداء.</p>
-                </div>
-            </div>
-
-            <div class="gallery-card">
-                <img src="images/server3.jpg" alt="لقطة من إعداد سيرفر ماين كرافت">
-                <div class="gallery-caption">
-                    <h3>إعدادات سيرفر للأصدقاء</h3>
-                    <p>تنظيم ملفات السيرفر والإضافات لتجربة لعب سلسة.</p>
-                </div>
-            </div>
+        <div class="card">
+          <h3>⏱️ توفير للوقت والجهد</h3>
+          <p>تستلم الملف أو السيرفر مرتب وجاهز بدل ما تضيع ساعات بتجربة المودات وحل أخطاء التشغيل.</p>
         </div>
-    </section>
-
-    <section id="services" class="section">
-        <h2>الخدمات والمنتجات</h2>
-        <div class="cards">
-            <div class="card">
-                <div>
-                    <h3>حزمة مودات مخصصة</h3>
-                    <p>تجهيز حزمة مودات (Fabric أو Forge) مضبوطة بدون مشاكل تشغيل ومناسبة لقوة جهازك.</p>
-                </div>
-                <div>
-                    <div class="price">يبدأ من 5$</div>
-                    <button type="button" class="btn" onclick="selectService('حزمة مودات مخصصة')">اطلب هذه الخدمة</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3>عالم وخريطة جاهزة</h3>
-                    <p>ملف عالم جاهز للتحميل يتضمن بناءً مرتباً أو تجهيزات بداية مريحة لتوفير وقتك.</p>
-                </div>
-                <div>
-                    <div class="price">يبدأ من 4$</div>
-                    <button type="button" class="btn" onclick="selectService('عالم وخريطة جاهزة')">اطلب هذه الخدمة</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <div>
-                    <h3>إعداد سيرفر خاص</h3>
-                    <p>ضبط ملفات السيرفر والإضافات والصلاحيات الأساسية حتى يبدأ اللعب مع أصدقائك بسلاسة.</p>
-                </div>
-                <div>
-                    <div class="price">يبدأ من 7$</div>
-                    <button type="button" class="btn" onclick="selectService('إعداد سيرفر خاص')">اطلب هذه الخدمة</button>
-                </div>
-            </div>
+        <div class="card">
+          <h3>🎯 تخصيص حسب طلبك</h3>
+          <p>نحدد التفاصيل والسعر حسب النسخة (Fabric أو Forge) ومواصفات جهازك والشي اللي تحتاجه بالضبط.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section id="order" class="section">
-        <h2>تجهيز رسالة الطلب والتواصل</h2>
-        <div class="order-box">
-            <div class="form-row">
-                <div>
-                    <label for="serviceSelect">اختر الخدمة</label>
-                    <select id="serviceSelect" onchange="updateOrderText()">
-                        <option value="حزمة مودات مخصصة">حزمة مودات مخصصة</option>
-                        <option value="عالم وخريطة جاهزة">عالم وخريطة جاهزة</option>
-                        <option value="إعداد سيرفر خاص">إعداد سيرفر خاص</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="versionInput">النسخة أو التفاصيل السريعة</label>
-                    <input id="versionInput" type="text" value="1.20.1 / 1.21.1" oninput="updateOrderText()">
-                </div>
-            </div>
-
-            <div class="preview-text" id="orderPreview"></div>
-
-            <div>
-                <button type="button" class="btn" onclick="copyOrderText()">نسخ نص الطلب</button>
-                <a href="https://t.me/username" target="_blank" class="btn-outline">فتح تيليغرام</a>
-            </div>
-            <div id="statusMsg" class="status-msg"></div>
+  <!-- اللقطات -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">لقطات من العوالم والمودات</h2>
+      <p class="section-sub">نماذج من التجهيزات والعوالم الجاهزة</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="gallery-img-wrap">
+            <img src="images/world1.jpg" alt="لقطة من عالم ماين كرافت جاهز"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="img-fallback" style="display:none;">🗺️ معاينة عالم جاهز للبناء والاستكشاف</div>
+          </div>
+          <h3>عالم جاهز وبداية مرتبة</h3>
+          <p>لقطة من عالم مجهز للبناء والاستكشاف مباشرة مع موارد بداية منظمة.</p>
         </div>
-    </section>
 
-    <footer>
-        جميع الحقوق محفوظة © 2026 عالم الكرافت
-    </footer>
+        <div class="card">
+          <div class="gallery-img-wrap">
+            <img src="images/world2.jpg" alt="لقطة من حزمة مودات وأنظمة"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="img-fallback" style="display:none;">⚙️ معاينة حزمة مودات وتقنيات مضبوطة</div>
+          </div>
+          <h3>حزمة مودات وتقنيات</h3>
+          <p>تجهيز مودات متوافقة مع فحص الاستقرار ورفع الفريمات.</p>
+        </div>
 
-    <script>
-        function updateOrderText() {
-            const service = document.getElementById("serviceSelect").value;
-            const version = document.getElementById("versionInput").value.trim() || "حسب الاتفاق";
-            const msg = `مرحباً عالم الكرافت، أريد طلب خدمة: (${service}) - النسخة/التفاصيل: ${version}.`;
-            document.getElementById("orderPreview").textContent = msg;
-            return msg;
-        }
+        <div class="card">
+          <div class="gallery-img-wrap">
+            <img src="images/world3.jpg" alt="لقطة من إعداد سيرفر ماين كرافت"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="img-fallback" style="display:none;">🌐 معاينة إعداد سيرفر للأصدقاء</div>
+          </div>
+          <h3>إعدادات سيرفر للأصدقاء</h3>
+          <p>تنظيم ملفات السيرفر والإضافات لتجربة لعب سلسة بدون لاق.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        function selectService(serviceName) {
-            document.getElementById("serviceSelect").value = serviceName;
-            updateOrderText();
-            document.getElementById("order").scrollIntoView({ behavior: "smooth" });
-        }
+  <!-- الخدمات -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">الخدمات والمنتجات</h2>
+      <p class="section-sub">اختر الباقة المناسبة واضغط «اطلب الآن» لتجهيز رسالتك مباشرة</p>
+      <div class="grid-3">
+        <div class="card service-card">
+          <div>
+            <span class="service-tag">الأكثر طلباً</span>
+            <h3>حزمة مودات مخصصة</h3>
+            <p>تجهيز حزمة مودات (Fabric أو Forge) مضبوطة بدون مشاكل تشغيل ومناسبة لقوة جهازك.</p>
+            <ul class="service-list">
+              <li>اختيار المودات حسب طلبك (تقنية، مغامرات، أو تحسين فريمات)</li>
+              <li>فحص التوافق وتجربة التشغيل قبل التسليم</li>
+              <li>شرح واضح لطريقة التركيب على اللانشر</li>
+            </ul>
+          </div>
+          <div class="price-row">
+            <span class="price">يبدأ من 5$</span>
+            <button class="btn btn-primary" onclick="selectService('حزمة مودات مخصصة')">اطلب الآن</button>
+          </div>
+        </div>
 
-        function copyOrderText() {
-            const msg = updateOrderText();
-            navigator.clipboard.writeText(msg).then(() => {
-                document.getElementById("statusMsg").textContent = "تم نسخ نص الطلب! الصقه في المحادثة وأرسله.";
-            }).catch(() => {
-                document.getElementById("statusMsg").textContent = "انسخ النص الظاهر في المربع أعلاه.";
-            });
-        }
+        <div class="card service-card">
+          <div>
+            <span class="service-tag">تسليم سريع</span>
+            <h3>عالم وخريطة جاهزة</h3>
+            <p>ملف عالم جاهز للتحميل يتضمن بناءً مرتباً أو تجهيزات بداية مريحة لتوفير وقتك.</p>
+            <ul class="service-list">
+              <li>يعمل مباشرة بمجرد وضعه في مجلد saves</li>
+              <li>مباني أساسية وموارد مرتبة للبداية</li>
+              <li>متوافق مع النسخة التي تختارها</li>
+            </ul>
+          </div>
+          <div class="price-row">
+            <span class="price">يبدأ من 4$</span>
+            <button class="btn btn-primary" onclick="selectService('عالم وخريطة جاهزة')">اطلب الآن</button>
+          </div>
+        </div>
 
-        updateOrderText();
-    </script>
+        <div class="card service-card">
+          <div>
+            <span class="service-tag">للعب الجماعي</span>
+            <h3>إعداد سيرفر خاص</h3>
+            <p>ضبط ملفات السيرفر والإضافات والصلاحيات الأساسية حتى يبدأ اللعب مع أصدقائك بسلاسة.</p>
+            <ul class="service-list">
+              <li>تثبيت النواة المناسبة (Paper / Fabric / Forge)</li>
+              <li>ضبط الإضافات الأساسية والحماية</li>
+              <li>مساعدة في التشغيل الأولي</li>
+            </ul>
+          </div>
+          <div class="price-row">
+            <span class="price">يبدأ من 7$</span>
+            <button class="btn btn-primary" onclick="selectService('إعداد سيرفر خاص')">اطلب الآن</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- الدفع والتسليم -->
+  <section id="payment">
+    <div class="container">
+      <h2 class="section-title">الدفع، التسليم، وخطوات العمل</h2>
+      <p class="section-sub">وضوح كامل من لحظة إرسال الطلب إلى تشغيل الملفات عندك</p>
+
+      <div class="payment-box">
+        <div class="grid-3" style="margin-bottom: 8px;">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>إرسال تفاصيل الطلب</h3>
+            <p>تختار الخدمة والنسخة وترسل الرسالة على تيليغرام.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>تأكيد السعر والدفع</h3>
+            <p>نتفق على السعر النهائي ووسيلة الدفع المناسبة قبل البدء بالتجهيز.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>التسليم والشرح</h3>
+            <p>تستلم الملفات مرتبة مع شرح التركيب خطوة بخطوة.</p>
+          </div>
+        </div>
+
+        <div class="payment-grid">
+          <div class="payment-item">
+            <strong>💳 طرق الدفع المتاحة</strong>
+            <span>يتم توضيح وتأكيد طريقة الدفع المناسبة (محافظ/تحويل أو حسب الاتفاق) مباشرة عبر تيليغرام.</span>
+          </div>
+          <div class="payment-item">
+            <strong>📦 طريقة التسليم</strong>
+            <span>تسليم رقمي سريع عبر رابط تحميل منظم أو ملف مضغوط جاهز للتركيب.</span>
+          </div>
+          <div class="payment-item">
+            <strong>🛡️ ضمان التشغيل</strong>
+            <span>فحص التوافق قبل التسليم ومساعدتك إذا احتجت خطوة توضيحية عند التركيب.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- تجهيز الطلب -->
+  <section id="order">
+    <div class="container">
+      <h2 class="section-title">تجهيز رسالة الطلب والتواصل</h2>
+      <p class="section-sub">املأ الحقول وسيتم تجهيز رسالة منظمة لإرسالها مباشرة</p>
+
+      <div class="order-box">
+        <div class="form-group">
+          <label for="serviceSelect">اختر الخدمة المطلوبة:</label>
+          <select id="serviceSelect" onchange="updateOrderMessage()">
+            <option value="حزمة مودات مخصصة">حزمة مودات مخصصة</option>
+            <option value="عالم وخريطة جاهزة">عالم وخريطة جاهزة</option>
+            <option value="إعداد سيرفر خاص">إعداد سيرفر خاص</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="versionInput">نسخة ماين كرافت ونوع المشغل (مثال: 1.20.1 Forge أو 1.21.1 Fabric):</label>
+          <input type="text" id="versionInput" placeholder="اكتب النسخة هنا..." oninput="updateOrderMessage()" />
+        </div>
+
+        <div class="form-group">
+          <label for="notesInput">تفاصيل إضافية (مواصفات جهازك أو المودات اللي ببالك):</label>
+          <textarea id="notesInput" rows="3" placeholder="اكتب أي ملاحظات إضافية هنا..." oninput="updateOrderMessage()"></textarea>
+        </div>
+
+        <label>معاينة رسالة الطلب الجاهزة:</label>
+        <div class="preview-box" id="messagePreview"></div>
+
+        <div class="order-actions">
+          <button type="button" class="btn btn-outline" id="copyBtn" onclick="copyOrder()">📋 نسخ نص الطلب</button>
+          <a href="#" target="_blank" class="btn btn-primary" id="tgBtn">✈️ إرسال الطلب عبر تيليغرام</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الأسئلة الشائعة -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">أسئلة شائعة</h2>
+      <p class="section-sub">إجابات سريعة لأكثر الأسئلة تكراراً</p>
+
+      <details>
+        <summary>هل الحزم تشتغل على الأجهزة الضعيفة والمتوسطة؟</summary>
+        <p>نعم، نضبط الإعدادات ونضيف مودات تحسين الأداء مثل Sodium أو OptiFine حسب النسخة حتى تحصل على أعلى فريمات ممكنة.</p>
+      </details>
+
+      <details>
+        <summary>كم يستغرق تجهيز الطلب وتسليمه؟</summary>
+        <p>العوالم الجاهزة تُسلّم خلال وقت قصير جداً، بينما حزم المودات المخصصة والسيرفرات تستغرق عادة من بضع ساعات إلى 24 ساعة حسب حجم الطلب.</p>
+      </details>
+
+      <details>
+        <summary>إذا واجهت مشكلة بالتركيب هل تساعدوني؟</summary>
+        <p>أكيد، كل طلب يأتي مع شرح واضح للتركيب ومتابعة للتأكد إن اللعبة اشتغلت عندك بدون مشاكل.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      جميع الحقوق محفوظة © 2026 عالم الكرافت
+    </div>
+  </footer>
+
+  <script>
+    // ضع معرف تيليغرام الخاص بك هنا بدون علامة @ (مثال: "craftworld_iq")
+    const TELEGRAM_USERNAME = "YOUR_TELEGRAM_USERNAME";
+
+    function updateOrderMessage() {
+      const service = document.getElementById("serviceSelect").value;
+      const version = document.getElementById("versionInput").value.trim() || "غير محدد بعد";
+      const notes = document.getElementById("notesInput").value.trim() || "لا توجد ملاحظات إضافية";
+
+      const message =
+`السلام عليكم، أريد طلب خدمة من موقع عالم الكرافت:
+• الخدمة: ${service}
+• النسخة / النوع: ${version}
+• تفاصيل إضافية: ${notes}`;
+
+      document.getElementById("messagePreview").textContent = message;
+
+      const encodedText = encodeURIComponent(message);
+      const tgBtn = document.getElementById("tgBtn");
+
+      if (TELEGRAM_USERNAME && TELEGRAM_USERNAME !== "YOUR_TELEGRAM_USERNAME") {
+        tgBtn.href = `https://t.me/${TELEGRAM_USERNAME}?text=${encodedText}`;
+      } else {
+        tgBtn.href = `https://t.me/share/url?url=&text=${encodedText}`;
+      }
+    }
+
+    function selectService(serviceName) {
+      document.getElementById("serviceSelect").value = serviceName;
+      updateOrderMessage();
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copyOrder() {
+      const text = document.getElementById("messagePreview").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "✅ تم نسخ الطلب!";
+        setTimeout(() => {
+          btn.textContent = "📋 نسخ نص الطلب";
+        }, 2000);
+      });
+    }
+
+    updateOrderMessage();
+  </script>
 </body>
 </html>
